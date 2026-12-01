@@ -1,4 +1,4 @@
-import type { InvalidEntry, Report, ServiceRequestReportLine, ServiceRequest } from './types';
+import type { InvalidEntry, Report, ServiceRequestReportLine, ServiceRequest, CategoryStats } from './types';
 import { slaHours, isOverdue } from './sla';
 // Group the valid requests by status. Inside each group, overdue requests come first.
 // Do not mutate the input array.
@@ -19,7 +19,30 @@ export function buildReport(validRequests: ServiceRequest[]) {
       return serviceRequestReport;
 }
 
-// Print every status group with its requests, then the invalid items with index, field and message.
-export function printReport(report: Report, invalid: readonly InvalidEntry[]): void {
-  throw new Error('Not implemented: printReport');
+export function buildCategoryStatistic(validRequests : ServiceRequest[]): CategoryStats[] {
+  const grouped = validRequests.reduce<
+  Record<string, { count: number; totalHours: number }>
+  >((acc, validRequest) => {
+    const categoryStats = acc[validRequest.category];
+
+    if (!categoryStats) {
+      acc[validRequest.category] = {
+        count: 0,
+        totalHours: 0,
+      };
+    }
+
+    acc[validRequest.category]!.count++;
+    acc[validRequest.category]!.totalHours += validRequest.hoursOpen;
+
+    return acc;
+  }, {});
+
+  return Object.entries(grouped).map(([category, stats]) => ({
+    category,
+    count: stats.count,
+    avgHoursOpen: Number(
+      (stats.totalHours / stats.count).toFixed(2)
+    ),
+  }));
 }
