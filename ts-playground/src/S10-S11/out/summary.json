@@ -85,6 +85,18 @@
   },
   {
     "slaHours": 4,
+    "isOverdue": false,
+    "request": {
+      "id": 108,
+      "title": "Missing manhole cover",
+      "category": "Roads",
+      "priority": 1,
+      "status": "Resolved",
+      "hoursOpen": 3
+    }
+  },
+  {
+    "slaHours": 4,
     "isOverdue": true,
     "request": {
       "id": 109,

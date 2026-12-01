@@ -17,3 +17,8 @@ export type ServiceRequestReportLine = {
   request: ServiceRequest;
 }
 export type Report = Record<Status, ServiceRequestReportLine[]>;
+export type CategoryStats = {
+  category: string;
+  count: number;
+  avgHoursOpen: number;
+};
