@@ -26,4 +26,13 @@ test.describe('Login tests', () => {
     // Expect user is redirected to the dashboard.
     await expect(page).toHaveURL('/dashboard');
   });
+  test('invalid login shows an error', async ({ page }) => {
+    await page.goto('/login');
+
+    // Login with empty email and password
+    await page.getByTestId('cs-login-submit').click();
+
+    // Expect an error is displayed
+    await expect(emailInput).toHaveJSProperty('validationMessage', 'Please fill out this field.');
+  });
 });
